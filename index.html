@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning Portal | Home</title>
+    <meta name="description" content="A premium, state-of-the-art interactive home page and developer dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CSS version via UNPKG for clean, modern icon rendering) -->
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.344.0/font/lucide.css">
+    
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top left, #0f172a, #020617);
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #818cf8;
+            --accent-secondary: #c084fc;
+            --glow-color: rgba(129, 140, 248, 0.15);
+            --button-bg: rgba(255, 255, 255, 0.05);
+            --button-hover: rgba(255, 255, 255, 0.1);
+            --transition-speed: 0.3s;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: radial-gradient(circle at top left, #f1f5f9, #cbd5e1);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #4f46e5;
+            --accent-secondary: #9333ea;
+            --glow-color: rgba(79, 70, 229, 0.1);
+            --button-bg: rgba(0, 0, 0, 0.05);
+            --button-hover: rgba(0, 0, 0, 0.1);
+            --shadow: 0 8px 32px 0 rgba(148, 163, 184, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-x: hidden;
+            transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        /* Ambient Glow Background Blobs */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.35;
+            pointer-events: none;
+            transition: transform 10s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            background: var(--accent-primary);
+            top: -10%;
+            left: -10%;
+            animation: moveBlob1 15s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            background: var(--accent-secondary);
+            bottom: -10%;
+            right: -10%;
+            animation: moveBlob2 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes moveBlob1 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 80px) scale(1.2); }
+            100% { transform: translate(-50px, 150px) scale(0.9); }
+        }
+
+        @keyframes moveBlob2 {
+            0% { transform: translate(0, 0) scale(1.1); }
+            50% { transform: translate(-120px, -60px) scale(0.8); }
+            100% { transform: translate(80px, -120px) scale(1.2); }
+        }
+
+        /* Glassmorphic Container */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .title-area h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-area p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Dark Mode Switcher */
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-icon {
+            background: var(--button-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+        }
+
+        .btn-icon:hover {
+            background: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--glow-color);
+        }
+
+        .btn-icon i {
+            font-size: 1.25rem;
+        }
+
+        /* Main Dashboard Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Dashboard Card */
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 20px var(--glow-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.1), rgba(192, 132, 252, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+            border: 1px solid rgba(129, 140, 248, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* Interactive Widgets */
+        .widget-time {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 0.5rem;
+        }
+
+        .widget-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Counter Widget */
+        .counter-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .counter-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--accent-primary);
+        }
+
+        .counter-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            background: var(--button-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-small:hover {
+            background: var(--button-hover);
+            border-color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        /* Quick Links Card */
+        .links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .links-list li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.01);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .links-list li a:hover {
+            color: var(--text-primary);
+            background: var(--button-bg);
+            border-color: var(--card-border);
+            padding-left: 1rem;
+        }
+
+        .links-list i {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Status & Alert badge */
+        .badge {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            align-self: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .controls {
+                justify-content: flex-start;
+            }
+
+            .title-area h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background glows -->
+    <div class="blob blob-1" id="blob1"></div>
+    <div class="blob blob-2" id="blob2"></div>
+
+    <!-- Main Card Container -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="title-area">
+                <h1>Hello, Space Cadet</h1>
+                <p>Welcome to your control center. Everything is running smoothly.</p>
+            </div>
+            
+            <div class="controls">
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme" aria-label="Toggle light or dark theme">
+                    <i class="lucide-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <main class="grid">
+            
+            <!-- Time Widget Card -->
+            <section class="card" id="timeCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="lucide-clock"></i>
+                    </div>
+                    <h2 class="card-title">Live Time</h2>
+                </div>
+                <div class="card-body">
+                    <div class="widget-time" id="liveClock">00:00:00</div>
+                    <div class="widget-date" id="liveDate">Loading date...</div>
+                </div>
+            </section>
+
+            <!-- Counter Widget Card -->
+            <section class="card" id="counterCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="lucide-sparkles"></i>
+                    </div>
+                    <h2 class="card-title">Interactive</h2>
+                </div>
+                <div class="card-body">
+                    <div class="badge">Click Counter</div>
+                    <div class="counter-container">
+                        <div class="counter-value" id="counterVal">0</div>
+                        <div class="counter-actions">
+                            <button class="btn-small" id="btnDec" title="Decrease" aria-label="Decrease counter">
+                                <i class="lucide-minus"></i>
+                            </button>
+                            <button class="btn-small" id="btnInc" title="Increase" aria-label="Increase counter">
+                                <i class="lucide-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Links / Actions Card -->
+            <section class="card" id="linksCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="lucide-compass"></i>
+                    </div>
+                    <h2 class="card-title">Quick Explore</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="links-list">
+                        <li>
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+                                Google <i class="lucide-external-link"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                                GitHub <i class="lucide-external-link"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wikipedia.org" target="_blank" rel="noopener noreferrer">
+                                Wikipedia <i class="lucide-external-link"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Space Portal. Handcrafted with precision.</p>
+        <p>Built with HTML, CSS, and Vanilla JavaScript</p>
+    </footer>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        // Update Time & Date
+        function updateTime() {
+            const clockEl = document.getElementById('liveClock');
+            const dateEl = document.getElementById('liveDate');
+            if (!clockEl || !dateEl) return;
+            
+            const now = new Date();
+            
+            // Format time
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Format date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateEl.textContent = now.toLocaleDateString('en-US', options);
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Counter Functionality
+        let counter = 0;
+        const counterVal = document.getElementById('counterVal');
+        const btnInc = document.getElementById('btnInc');
+        const btnDec = document.getElementById('btnDec');
+
+        btnInc.addEventListener('click', () => {
+            counter++;
+            counterVal.textContent = counter;
+            animateCounter();
+        });
+
+        btnDec.addEventListener('click', () => {
+            counter--;
+            counterVal.textContent = counter;
+            animateCounter();
+        });
+
+        function animateCounter() {
+            counterVal.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                counterVal.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Load preference
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'light') {
+                themeIcon.className = 'lucide-moon';
+            } else {
+                themeIcon.className = 'lucide-sun';
+            }
+        }
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
